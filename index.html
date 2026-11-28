@@ -1,79 +1,364 @@
-<!-- ABOUT THE FOUNDER -->
-<section id="about" class="founder">
-    <h2>ABOUT THE FOUNDER</h2>
 
-    <div class="founder-content">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adey Graphics Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--gold:#d4af37;--black:#080808;--panel:#171717}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:white;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#000;border-bottom:1px solid var(--gold);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:var(--gold);font-weight:bold;font-size:21px}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{padding:90px 20px;text-align:center;background:linear-gradient(135deg,#080808,#30280e,#080808)}
+.hero h1{color:var(--gold);font-size:clamp(32px,7vw,58px);line-height:1.2}
+.hero p{max-width:650px;margin:20px auto}
+.button{display:inline-block;background:var(--gold);color:#080808;border:0;padding:12px 20px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none;margin:5px}
+section{padding:55px 6%}
+.section-title{text-align:center;color:var(--gold);margin:0 0 28px}
+.intro{text-align:center;max-width:750px;margin:auto;color:#ccc}
+.founder-content{display:flex;align-items:center;justify-content:center;gap:30px;max-width:950px;margin:auto;flex-wrap:wrap}
+.founder-photo{width:260px;max-width:100%;border:3px solid var(--gold);border-radius:12px}
+.founder-text{max-width:500px}
+.founder-text h2,.founder-text h3{color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:25px auto}
+.card{background:var(--panel);border:1px solid #66551d;border-radius:10px;padding:20px}
+.card h3{color:var(--gold)}
+video{width:100%;border-radius:8px;background:#000}
+input,textarea,select{display:block;width:100%;padding:13px;margin:10px 0;background:#222;color:white;border:1px solid #66551d;border-radius:5px;font:inherit}
+textarea{min-height:100px}
+.comment{background:#202020;border-left:3px solid var(--gold);padding:14px;margin:12px 0;border-radius:5px}
+.reply{border-left:2px solid var(--gold);padding:8px 12px;margin:10px 0 0 12px;color:#f1d77c}
+.status{color:var(--gold);min-height:24px;overflow-wrap:anywhere}
+.hidden{display:none}
+footer{text-align:center;background:#000;border-top:1px solid var(--gold);padding:25px;color:#bbb}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}section{padding:40px 5%}.founder-text{text-align:center}}
+</style>
+</head>
+<body>
 
-        <!-- Your picture will go here -->
-        <img src="my-picture.jpg"
-             alt="Adey Graphics"
-             class="founder-photo">
+<header>
+<div class="logo">ADEY GRAPHICS ACADEMY</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">Founder</a>
+<a href="#lessons">Lessons</a>
+<a href="#comments">Comments</a>
+<a href="#admin">Admin</a>
+</nav>
+</header>
 
-        <div class="founder-text">
-            <h1>ADEY GRAPHICS</h1>
-            <h3>Founder & Graphic Designer</h3>
-
-            <p>
-                Hello! I'm Adey, the founder of Adey Graphics Academy.
-                I'm passionate about graphic design and helping beginners
-                learn how to create beautiful designs.
-            </p>
-
-            <p>
-                My goal is to make graphic design simple, practical,
-                and easy to understand for everyone.
-            </p>
-
-            <h3>What You Will Learn</h3>
-            <p>Logo Design • Flyer Design • Poster Design</p>
-        </div>
-
-    </div>
+<main>
+<section class="hero" id="home">
+<h1>ADEY GRAPHICS ACADEMY</h1>
+<p>Learn graphic design from the beginning. Develop your creativity and learn how to create beautiful designs.</p>
+<a class="button" href="#lessons">START LEARNING</a>
 </section>
 
-<style>
-.founder {
-    background: #080808;
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
+<section>
+<h2 class="section-title">WELCOME TO OUR ACADEMY</h2>
+<p class="intro">Our mission is to make graphic design simple, practical and understandable for beginners. Learn at your own pace and practise every lesson.</p>
+</section>
+
+<section id="about">
+<h2 class="section-title">ABOUT THE FOUNDER</h2>
+<div class="founder-content">
+<img src="my-picture.jpg" alt="Adey Graphics" class="founder-photo">
+<div class="founder-text">
+<h2>ADEY GRAPHICS</h2>
+<h3>Founder & Graphic Designer</h3>
+<p>Hello! I'm Adey, the founder of Adey Graphics Academy. I'm passionate about graphic design and helping beginners learn how to create beautiful designs.</p>
+<p>My goal is to make graphic design simple, practical, and easy to understand for everyone.</p>
+<h3>What You Will Learn</h3>
+<p>Logo Design • Flyer Design • Poster Design</p>
+</div>
+</div>
+</section>
+
+<section id="lessons">
+<h2 class="section-title">OUR GRAPHIC DESIGN LESSONS</h2>
+<p class="intro">Choose a lesson, watch the teaching video and practise what you learn.</p>
+<div class="cards" id="lesson-list">
+<article class="card">
+<h3>Lesson 1: Graphic Design for Beginners</h3>
+<p>Learn the basic ideas behind graphic design and how to get started.</p>
+<video controls preload="metadata">
+<source src="BEGINNER_VIDEO_URL" type="video/mp4">
+Your browser does not support this video.
+</video>
+</article>
+<article class="card">
+<h3>Lesson 2: Practical Design Training</h3>
+<p>Practise creating a simple flyer or poster using what you have learned.</p>
+<video controls preload="metadata">
+<source src="PRACTICAL_VIDEO_URL" type="video/mp4">
+Your browser does not support this video.
+</video>
+</article>
+</div>
+</section>
+
+<section id="comments">
+<h2 class="section-title">STUDENT COMMENTS</h2>
+<p class="intro">Share what you learned from the lessons.</p>
+<div class="card" style="max-width:750px;margin:25px auto">
+<form id="comment-form">
+<label for="student-name">Your name</label>
+<input id="student-name" maxlength="60" placeholder="Enter your name" required>
+<label for="comment-lesson">Choose a lesson</label>
+<select id="comment-lesson">
+<option value="1">Beginner Lesson</option>
+<option value="2">Practical Design Lesson</option>
+</select>
+<label for="comment-text">Your comment</label>
+<textarea id="comment-text" maxlength="1000" placeholder="Write your comment..." required></textarea>
+<button class="button" type="submit">POST COMMENT</button>
+<p class="status" id="comment-status" aria-live="polite"></p>
+</form>
+</div>
+<div style="max-width:750px;margin:auto">
+<h3 style="color:var(--gold)">What Students Are Saying</h3>
+<div id="comments-list">Loading comments...</div>
+</div>
+</section>
+
+<section id="admin">
+<h2 class="section-title">ACADEMY ADMIN</h2>
+<div class="card" style="max-width:550px;margin:auto">
+<div id="admin-login">
+<h3>Admin Login</h3>
+<form id="login-form">
+<input id="admin-email" type="email" placeholder="Admin email" required>
+<input id="admin-password" type="password" placeholder="Admin password" required>
+<button class="button" type="submit">SIGN IN</button>
+</form>
+<p class="status" id="login-status" aria-live="polite"></p>
+</div>
+<div id="admin-panel" class="hidden">
+<h3>Welcome, Academy Admin</h3>
+<p>Reply to student comments below.</p>
+<div id="admin-comments"></div>
+<button class="button" id="logout-button" type="button">LOG OUT</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<p><strong style="color:var(--gold)">ADEY GRAPHICS ACADEMY</strong></p>
+<p>Learn • Practise • Create</p>
+<p>© <span id="year"></span> Adey Graphics Academy. All rights reserved.</p>
+</footer>
+
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL="https://jzjbddlwzfmsvnteubiw.supabase.co";
+const SUPABASE_KEY="sb_publishable_XS-islV7_a131ZR9bxYzqQ_YvEsY2NP";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* These table names must match the exact database names.
+   Adjust them if Supabase shows different names. */
+const TABLES={
+ lessons:"Lessons",
+ comments:"Comments",
+ admins:"Academy Admin"
+};
+
+/* LESSONS */
+async function loadLessons(){
+ const {data,error}=await db.from(TABLES.lessons).select("*");
+ if(error){console.error("Lessons:",error.message);return}
+ if(!data||!data.length)return;
+
+ const container=document.getElementById("lesson-list");
+ container.innerHTML="";
+
+ data.forEach((lesson,index)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const heading=document.createElement("h3");
+  heading.textContent=lesson.title||lesson.name||"Lesson "+(index+1);
+  const description=document.createElement("p");
+  description.textContent=lesson.description||"Watch this lesson and practise.";
+  card.append(heading,description);
+
+  const videoUrl=lesson.video_url||lesson.video||"";
+  if(videoUrl){
+   const video=document.createElement("video");
+   video.controls=true;
+   video.preload="metadata";
+   const source=document.createElement("source");
+   source.src=videoUrl;
+   source.type="video/mp4";
+   video.appendChild(source);
+   card.appendChild(video);
+  }
+
+  const imageUrl=lesson.image_url||"";
+  if(imageUrl){
+   const image=document.createElement("img");
+   image.src=imageUrl;
+   image.alt=heading.textContent;
+   image.style.width="100%";
+   card.appendChild(image);
+  }
+  container.appendChild(card);
+ });
 }
 
-.founder h2,
-.founder h1 {
-    color: gold;
+/* COMMENTS */
+async function loadComments(){
+ const list=document.getElementById("comments-list");
+ const {data,error}=await db.from(TABLES.comments).select("*").order("id",{ascending:false});
+ if(error){list.textContent="Could not load comments: "+error.message;return}
+ list.innerHTML="";
+ if(!data||!data.length){list.textContent="No comments yet. Be the first!";return}
+
+ data.forEach(item=>{
+  const box=document.createElement("div");
+  box.className="comment";
+  const message=document.createElement("p");
+  message.textContent=item.text||"";
+  box.appendChild(message);
+
+  const lesson=document.createElement("small");
+  lesson.textContent="Lesson: "+(item.lesson_id??"Not specified");
+  box.appendChild(lesson);
+
+  if(item.admin_reply){
+   const reply=document.createElement("div");
+   reply.className="reply";
+   reply.textContent="Teacher's reply: "+item.admin_reply;
+   box.appendChild(reply);
+  }
+  list.appendChild(box);
+ });
 }
 
-.founder-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    max-width: 900px;
-    margin: 25px auto;
-    flex-wrap: wrap;
+document.getElementById("comment-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const status=document.getElementById("comment-status");
+ status.textContent="Posting comment...";
+
+ const {data:sessionData}=await db.auth.getSession();
+ const studentId=sessionData.session?.user?.id||null;
+
+ const newComment={
+  text:document.getElementById("comment-text").value.trim(),
+  lesson_id:document.getElementById("comment-lesson").value,
+  student_id:studentId
+ };
+
+ const {error}=await db.from(TABLES.comments).insert(newComment);
+ if(error){status.textContent="Comment failed: "+error.message;return}
+
+ document.getElementById("comment-text").value="";
+ status.textContent="Your comment has been posted!";
+ await loadComments();
+});
+
+/* ADMIN LOGIN AND PERMISSION CHECK */
+function showLogin(){
+ document.getElementById("admin-login").classList.remove("hidden");
+ document.getElementById("admin-panel").classList.add("hidden");
 }
 
-.founder-photo {
-    width: 260px;
-    max-width: 100%;
-    border: 3px solid gold;
-    border-radius: 12px;
+async function checkAdmin(){
+ const {data}=await db.auth.getSession();
+ const user=data.session?.user;
+ if(!user){showLogin();return}
+
+ const {data:admin,error}=await db.from(TABLES.admins)
+  .select("user_id").eq("user_id",user.id).maybeSingle();
+
+ if(error||!admin){
+  await db.auth.signOut();
+  showLogin();
+  document.getElementById("login-status").textContent="This account is not listed as an academy admin.";
+  return;
+ }
+
+ document.getElementById("admin-login").classList.add("hidden");
+ document.getElementById("admin-panel").classList.remove("hidden");
+ await loadAdminComments();
 }
 
-.founder-text {
-    max-width: 450px;
-    text-align: left;
-    line-height: 1.7;
+document.getElementById("login-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const status=document.getElementById("login-status");
+ status.textContent="Signing in...";
+
+ const email=document.getElementById("admin-email").value.trim();
+ const password=document.getElementById("admin-password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){status.textContent="Login failed: "+error.message;return}
+ status.textContent="";
+ await checkAdmin();
+});
+
+/* ADMIN REPLIES */
+async function loadAdminComments(){
+ const area=document.getElementById("admin-comments");
+ const {data,error}=await db.from(TABLES.comments).select("*").order("id",{ascending:false});
+ if(error){area.textContent="Could not load comments: "+error.message;return}
+ area.innerHTML="";
+
+ if(!data||!data.length){area.textContent="No student comments yet.";return}
+
+ data.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="comment";
+  const message=document.createElement("p");
+  message.textContent=item.text||"";
+  const replyInput=document.createElement("textarea");
+  replyInput.placeholder="Write your reply...";
+  replyInput.value=item.admin_reply||"";
+  const save=document.createElement("button");
+  save.className="button";
+  save.type="button";
+  save.textContent="SAVE REPLY";
+  const status=document.createElement("p");
+  status.className="status";
+
+  save.addEventListener("click",async()=>{
+   const {data:sessionData}=await db.auth.getSession();
+   const user=sessionData.session?.user;
+   if(!user){status.textContent="Please sign in again.";return}
+
+   const {data:admin}=await db.from(TABLES.admins)
+    .select("user_id").eq("user_id",user.id).maybeSingle();
+   if(!admin){status.textContent="Admin permission could not be verified.";return}
+
+   const {error:updateError}=await db.from(TABLES.comments)
+    .update({admin_reply:replyInput.value.trim()}).eq("id",item.id);
+
+   if(updateError){status.textContent="Reply failed: "+updateError.message;return}
+   status.textContent="Reply saved!";
+   await loadComments();
+  });
+
+  card.append(message,replyInput,save,status);
+  area.appendChild(card);
+ });
 }
 
-.founder-text h3 {
-    color: gold;
-}
+document.getElementById("logout-button").addEventListener("click",async()=>{
+ await db.auth.signOut();
+ showLogin();
+ document.getElementById("login-status").textContent="You have logged out.";
+});
 
-@media (max-width: 600px) {
-    .founder-text {
-        text-align: center;
-    }
-}
-</style>
+document.getElementById("year").textContent=new Date().getFullYear();
+loadLessons();
+loadComments();
+checkAdmin();
+</script>
+</body>
+</html>
